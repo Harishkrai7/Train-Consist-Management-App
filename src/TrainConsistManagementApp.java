@@ -1,21 +1,19 @@
-import java.util.*;
-import java.util.stream.Collectors;
+import java.util.ArrayList;
+import java.util.List;
 
-// Bogie class with type
+// Bogie class
 class Bogie {
     String name;
     int capacity;
-    String type; // Passenger or Goods
 
-    Bogie(String name, int capacity, String type) {
+    Bogie(String name, int capacity) {
         this.name = name;
         this.capacity = capacity;
-        this.type = type;
     }
 
     @Override
     public String toString() {
-        return name + " (" + capacity + ")";
+        return name + " -> Capacity: " + capacity;
     }
 }
 
@@ -28,25 +26,21 @@ public class TrainConsistManagementApp {
         // Create bogie list
         List<Bogie> bogies = new ArrayList<>();
 
-        bogies.add(new Bogie("Sleeper", 72, "Passenger"));
-        bogies.add(new Bogie("AC Chair", 56, "Passenger"));
-        bogies.add(new Bogie("First Class", 40, "Passenger"));
-        bogies.add(new Bogie("Cargo Rectangular", 100, "Goods"));
-        bogies.add(new Bogie("Cargo Cylindrical", 120, "Goods"));
+        bogies.add(new Bogie("Sleeper", 72));
+        bogies.add(new Bogie("AC Chair", 56));
+        bogies.add(new Bogie("First Class", 40));
 
-        // ✅ Group by type using Stream
-        Map<String, List<Bogie>> groupedBogies = bogies.stream()
-                .collect(Collectors.groupingBy(b -> b.type));
+        // Display bogies
+        System.out.println("\nBogies:");
+        bogies.forEach(System.out::println);
 
-        // Display grouped result
-        System.out.println("\nGrouped Bogies by Type:");
+        // ✅ Calculate total capacity using Stream + reduce
+        int totalCapacity = bogies.stream()
+                .map(b -> b.capacity)        // extract capacity
+                .reduce(0, Integer::sum);   // sum all values
 
-        for (Map.Entry<String, List<Bogie>> entry : groupedBogies.entrySet()) {
-            System.out.println("\n" + entry.getKey() + ":");
-            for (Bogie b : entry.getValue()) {
-                System.out.println("  " + b);
-            }
-        }
+        // Display result
+        System.out.println("\nTotal Seating Capacity: " + totalCapacity);
 
         System.out.println("\nProgram continues...");
     }
